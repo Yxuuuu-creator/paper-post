@@ -1,6 +1,8 @@
 # 纸间邮局
 
-可完全离线运行的立体贺卡编辑器。用 Google Chrome 打开 `dist/index.html`，无需安装或登录。
+[在线制作贺卡](https://yxuuuu-creator.github.io/paper-post/) · [下载单文件编辑器](https://raw.githubusercontent.com/Yxuuuu-creator/paper-post/main/dist/index.html)
+
+选一张手绘卡面，写下祝福，摆好立体贴画，再把贺卡装进信封送给朋友。在线版无需登录。想离线使用，可将上面的下载链接另存为 `index.html`，用 Google Chrome 打开。
 
 ## 做一张贺卡
 
@@ -35,3 +37,7 @@
 `src/volume.js` 使用 WebGL 2 深度缓冲，支持按实际模型选取。没有 WebGL 时会用相同几何数据进行软件光栅化，速度受设备性能影响。桌面随款式切换。动态贺卡保留立体模型和拆信动作，PNG 取正面视角。
 
 旧版单文件贺卡保留各自导出时的播放代码。要更新动画，请从新版编辑器重新导出。用 `node motion.cjs ../../temp/paper-post/sample.html software` 验证禁用 WebGL 的情况。
+
+## 许可证
+
+项目代码与文档采用 [MIT 许可证](LICENSE)。分发代码时请保留版权和许可声明。随附字体及其子集遵循 [各自的字体许可证](assets/licenses/)。编辑器和导出的 HTML 贺卡已内嵌这些声明。使用者上传的图片和填写的祝福不在项目授权范围内。

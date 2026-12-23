@@ -39,7 +39,8 @@ async function sheet(name, cols,rows,keys,sticker=false){
  const grain=Buffer.alloc(300*300);
  for(let i=0;i<grain.length;i++)grain[i]=Math.round(Math.random()*185+Math.random()*70);
  files.paper=uri('image/jpeg',await sharp(grain,{raw:{width:300,height:300,channels:1}}).jpeg({quality:74}).toBuffer());
- const licenses=fs.readdirSync(asset('licenses')).filter(k=>k!=='Leckerli.txt').map(k=>read(asset('licenses/'+k))).join('\n');
+ const fontLicenses=fs.readdirSync(asset('licenses')).filter(k=>k!=='Leckerli.txt').map(k=>read(asset('licenses/'+k)));
+ const licenses=[read('LICENSE'),...fontLicenses].join('\n\n');
  const page=read('src/index.html').replace('/*COMMON*/',()=>read('src/common.css')).replace('/*EDITOR*/',()=>read('src/editor.css'))
  .replace('/*PROGRAM*/',()=>`'use strict';\nconst assets=${JSON.stringify(files)},ratios=${JSON.stringify(sizes)};\n`+['icons','miniatures','volume','scene','poster','editor'].map(n=>read('src/'+n+'.js')).join('\n'))
  .replace('/*LICENSES*/',()=>licenses);
