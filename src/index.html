@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>纸间邮局 · 3D 立体贺卡</title>
+<style id="base">/*COMMON*/</style><style>/*EDITOR*/</style>
+</head>
+<body>
+<header id="bar">
+ <div class="brand"><svg viewBox="0 0 70 55" width="66" height="52" fill="none" stroke="#663a26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <g transform="rotate(-12 35 30)"><path d="M15 13Q13 13 13 17L12 42Q12 46 17 46L56 47Q61 47 61 42L60 18Q60 14 56 14Z" fill="#ffdbab"/><path d="M14 44 34 26q2-2 5 0l20 19" fill="#fff2d6"/><path d="M14 15 34 32q2 1 5 0l20-16" fill="#fff7e5"/><path d="M36 38c-22-13-4-22 0-13 5-10 21 0 0 13" fill="#ef6856"/></g>
+ <path d="m6 14 5 3M16 6l2 6m43-7 4-3m-2 10 5 1" stroke="#d99032" stroke-width="3"/></svg>
+ <h1>纸间邮局</h1></div>
+ <div id="saved" role="status"></div>
+ <div class="actions">
+ <button id="undo" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled></button><button id="redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled></button>
+ <i></i><button id="preview" class="btn"></button><button id="export" class="btn red"></button>
+ </div>
+</header>
+<main>
+ <section id="desk" aria-label="贺卡工作台">
+ <nav id="views" class="pill"></nav>
+ <div id="canvas"></div>
+ <div id="bottom">
+ <span id="dragTip"></span>
+ <div class="pill" id="zoom"><button id="minus" aria-label="缩小"></button><output id="ratio">100%</output><button id="plus" aria-label="放大"></button><i></i><button id="reset" aria-label="还原视角" title="还原视角"></button></div>
+ </div>
+ </section>
+ <aside>
+ <div id="tape"></div>
+ <nav id="tabs" aria-label="编辑选项"></nav>
+ <div id="panel"></div>
+ </aside>
+</main>
+<input type="file" id="upload" hidden accept="image/png,image/webp,image/jpeg,image/gif,image/avif">
+<div id="overlay" hidden></div>
+<dialog id="downloaded"></dialog>
+<div id="notice" aria-live="polite" hidden></div>
+<script id="license" type="text/plain">/*LICENSES*/</script>
+<script>/*PROGRAM*/</script></body></html>
