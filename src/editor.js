@@ -264,18 +264,28 @@ $p.onclick=e=>{
  if(d.default){s.message=styles[s.theme][3];s.title=styles[s.theme][2];s.customText=s.customTitle=false;view='inside'}
  draw(true);panel();save()
 };
-$p.oninput=e=>{
- const input=e.target,field=input.dataset.field;
- if(e.isComposing)return;
- if(field){
+function editField(input,composing){
+ const field=input.dataset.field,value=input.value;
+ if(field==='message')$('count').textContent=value.length+' / 160';
+ // Preview the IME's current text without saving unconfirmed spelling or undo steps.
+ if(!composing&&s[field]!==value){
   before(field);
-  s[field]=input.value;
-  if(field==='message'){$('count').textContent=input.value.length+' / 160';s.customText=true}
+  s[field]=value;
+  if(field==='message')s.customText=true;
   if(field==='title')s.customTitle=true;
-  if(tab==='text'&&view!=='inside'){view='inside';draw()}
-  if(tab==='mail'&&view!=='env'){view='env';draw()}
-  board.updateMessage(s);
- }else if(input.id==='stylefont'){
+  save()
+ }
+ if(tab==='text'&&view!=='inside'){view='inside';draw()}
+ if(tab==='mail'&&view!=='env'){view='env';draw()}
+ board.updateMessage(composing?{...s,[field]:value}:s)
+}
+$p.addEventListener('compositionend',e=>{
+ if(e.target.dataset.field)editField(e.target,false)
+});
+$p.oninput=e=>{
+ const input=e.target;
+ if(input.dataset.field)return editField(input,e.isComposing);
+ if(input.id==='stylefont'){
   before();s.font=input.value;changeView('inside');board.updateMessage(s);document.fonts.ready.then(()=>board.updateMessage(s))
  }else if(input.type==='range'){
   before(input.id);updateRange(input);input.nextElementSibling.textContent=input.value;
@@ -288,7 +298,6 @@ $p.oninput=e=>{
  }
  save()
 };
-$p.oncompositionend=e=>e.target.dispatchEvent(new Event('input',{bubbles:true}));
 $p.onfocusout=()=>{focusKey=''};
 $p.onchange=()=>{focusKey=''};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)switchTab(b.dataset.tab)};

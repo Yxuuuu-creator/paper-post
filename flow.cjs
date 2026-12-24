@@ -67,6 +67,24 @@ module.exports=async function({ctx,page,snap,click,errors,out,size}){
  assert.equal(await page.locator('[data-theme]').count(),2);
  await click('[data-theme="2"]');
  await click('[data-tab=text]');
+ // Chrome can deliver even the final Chinese characters as a composing input.
+ const ime=await ctx.newCDPSession(page);
+ const compose=text=>ime.send('Input.imeSetComposition',{text,selectionStart:text.length,selectionEnd:text.length});
+ const message=page.locator('[data-field=message]');
+ await message.fill('愿你');
+ await compose('pingan');
+ assert.equal(await page.locator('.words').textContent(),'愿你pingan');
+ assert.equal(await page.locator('#count').textContent(),'8 / 160');
+ assert.equal(await page.evaluate(()=>s.message),'愿你');
+ await ime.send('Input.insertText',{text:'平安'});
+ assert.equal(await page.locator('.words').textContent(),'愿你平安');
+ assert.equal(await page.evaluate(()=>s.message),'愿你平安');
+ await compose('kuai');await compose('');
+ assert.equal(await page.locator('.words').textContent(),'愿你平安');
+ await message.press('Enter');
+ assert.equal(await page.locator('.words').textContent(),'愿你平安\n');
+ await ime.detach();
+ console.log('Live Chinese composition, commit, cancellation and newline passed');
  const raw='今天的云像棉花糖。\\n记得许愿！<甜甜> & 开心 </script>'.replace('\\n','\n');
  await page.fill('[data-field=to]','小雪');
  await page.fill('[data-field=from]','老朋友');
